@@ -1,0 +1,68 @@
+Of course! Based on your plan to build a website for `w3develops.org` using Firebase Studio, here is a list of the manual steps you'll need to handle in Google Cloud and Namecheap.
+
+***
+
+### ##  사전 준비: 개발을 시작하기 전 (Before You Start)
+
+These are the foundational steps you must complete before asking me to generate the website code or structure.
+
+1.  **Create a Google Cloud Project:** Every Firebase project is a Google Cloud project.
+    * Go to the [Google Cloud Console](https://console.cloud.google.com/).
+    * Create a new project. A good name would be `w3develops-prod` or something similar.
+    * **Enable Billing:** You must link a billing account to the project. While Firebase has a generous free tier, many Google Cloud services require billing to be enabled to function.
+
+2.  **Add Firebase to Your Project:**
+    * Go to the [Firebase Console](https://console.firebase.google.com/).
+    * Click "Add project" and select the Google Cloud project you just created.
+    * Follow the on-screen steps to provision the Firebase services.
+
+3.  **Enable Necessary APIs:** While Firebase Studio enables many APIs for you, it's good practice to ensure these are active in your Google Cloud project beforehand.
+    * In the Google Cloud Console, navigate to "APIs & Services."
+    * Ensure the following are enabled:
+        * **Identity Platform API:** This is the backend for Firebase Authentication.
+        * **Cloud Firestore API:** For your database of users, cohorts, etc.
+        * **Cloud Build API:** Often used by Firebase for deployments and functions.
+
+***
+
+### ## 개발 중: Gemini & Firebase Studio 사용 시 (During Development)
+
+While I can write code and configure services within Firebase Studio, I cannot access your external accounts or perform certain security-sensitive UI actions.
+
+1.  **Connect Your Custom Domain (w3develops.org):** This is the most important manual step.
+    * In the Firebase Console, go to **Hosting**.
+    * Click "Add custom domain" and enter `w3develops.org`.
+    * Firebase will provide you with DNS records (usually two **A records** and a **TXT record** for verification).
+    * **Log in to your Namecheap account.**
+    * Navigate to the DNS settings for `w3develops.org`.
+    * Manually add the A records and the TXT record that Firebase provided. You will likely need to delete any default records Namecheap has (like a parking page record).
+    * You'll have to wait for the DNS changes to propagate, which can take anywhere from a few minutes to several hours. Firebase will automatically provision an SSL certificate once it verifies your domain ownership.
+
+2.  **Enable Authentication Providers:**
+    * I can write the code for user login and signup, but you must manually enable the methods you want to allow.
+    * In the Firebase Console, go to **Authentication** > **Sign-in method**.
+    * Enable the providers you plan to use (e.g., Email/Password, Google, GitHub, etc.).
+
+3.  **Bootstrap the First Admin User:** 🧑‍💻
+    * After your authentication system is working, you'll need to create the very first **admin** user. Since there's no admin panel yet, this must be done manually.
+    * After you (or a test user) sign up on the site, go to the Firebase **Authentication** tab to find the user's UID (Unique ID).
+    * You will then need to manually set a "custom claim" on that user account to designate them as an admin. This is often done by running a small script or using the Firebase Admin SDK. This gives them the permissions needed to later manage other users.
+
+***
+
+### ## 배포 후: 웹사이트 론칭 이후 (After Initial Build & Deployment)
+
+Once the landing page is live, you'll be responsible for ongoing management and operational tasks.
+
+1.  **Set Up Budget Alerts:** 💰
+    * To avoid surprise costs as your site grows, go to the **Billing** section of your Google Cloud project.
+    * Create a budget and set up alerting rules to notify you when your spending approaches a certain threshold.
+
+2.  **Monitor Usage and Quotas:**
+    * Regularly check the "Usage and billing" dashboards in the Firebase Console. This will show you your Firestore document reads/writes, Hosting data transfer, and other metrics so you know when you are approaching the limits of the free tier.
+
+3.  **Configure Firestore Backups:**
+    * It's crucial to have a backup strategy. In the Google Cloud Console, you can set up a scheduled workflow to automatically export your Firestore database to a Google Cloud Storage bucket. This is a manual configuration.
+
+4.  **Manage User Roles:**
+    * As you build out the admin panel, you'll be using it to manually assign **moderator** or **admin** roles to other users. My role will be to help you build the tools for this, but the actual act of promoting or demoting users will be your manual task.

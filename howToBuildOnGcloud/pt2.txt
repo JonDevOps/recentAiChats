@@ -1,0 +1,3 @@
+You get your Gemini API key from Google AI Studio .
+
+While Firebase Studio and Firebase integrate with Gemini, the API key itself is generated and managed within Google AI Studio. You would then typically configure this key within your Firebase Studio project, or your Firebase/Google Cloud application, often by storing it securely in environment variables or Google Cloud Secret Manager.

@@ -1,0 +1,76 @@
+Of course. This is an excellent way to plan. Building a website, even with an AI assistant, is a partnership. You are the project owner and administrator; I am the developer who writes the code and configuration.
+
+Given your plan to start with a landing page and scale up to a full application with user roles on Firebase, here is a detailed checklist of the tasks you will need to perform manually in your Google Cloud and Namecheap accounts.
+
+***
+
+### **Phase 1: Before I Write Any Code (Foundation Setup)**
+
+This is the most critical phase. These steps establish the secure and billable foundation for your project. I cannot perform these actions for you, as they require account ownership.
+
+1.  **Create Your Firebase Project:**
+    * Go to the [Firebase Console](https://console.firebase.google.com/).
+    * Click "Add project" and either select an existing Google Cloud project or create a new one. Give it a clear name, like `united-logistics-mgmt`.
+    * **This is important:** A Firebase project *is* a Google Cloud project. You will manage Firebase-specific services (like Auth, Hosting, Firestore) in the Firebase console and underlying cloud services (like billing) in the Google Cloud console.
+
+2.  **Upgrade to the Blaze Plan & Set a Budget:**
+    * The default "Spark" plan is free but has limitations. For future features like custom roles (which may require Cloud Functions), you'll need the "Blaze" (pay-as-you-go) plan.
+    * In the Firebase console, go to the project settings and upgrade your plan.
+    * Immediately go to your [Google Cloud Billing Console](https://console.cloud.google.com/billing), select your project's billing account, and **create a budget**. Set an alert to notify you if costs approach a certain threshold (e.g., $5). This is essential to prevent unexpected charges.
+
+3.  **Enable and Configure Firebase Services:**
+    * **Authentication:** In the Firebase Console, go to the "Authentication" section. Click "Get started" and enable the sign-in methods you want to offer. Start with **Email/Password** and **Google**.
+    * **Firestore Database:** Go to the "Firestore Database" section. Click "Create database." Start in **Production mode** (this sets up more secure default rules). Choose a location close to your users (e.g., `us-west1`).
+    * **Hosting:** Go to the "Hosting" section and click "Get started." This will provision the hosting service for your project.
+
+4.  **Install and Set Up Your Local Environment:**
+    * You need the Firebase Command Line Interface (CLI) to deploy the website from your computer.
+    * Install Node.js from the official website if you don't have it.
+    * Open your computer's terminal or command prompt and run: `npm install -g firebase-tools`
+    * Log in to your Google account by running: `firebase login`
+    * Create a folder on your computer for the project, navigate into it, and then link it to your Firebase project by running: `firebase init`
+    * When prompted, use the arrow keys to select **Hosting** and **Firestore**. Select the Firebase project you created earlier. You can accept the default answers for the remaining questions for now. This will create the `firebase.json` and `.firebaserc` files I will need to modify.
+
+***
+
+### **Phase 2: During the Build (Collaborative Execution)**
+
+During this phase, I will provide you with code and commands, and you will execute them and manage the live environment.
+
+1.  **Deploying the Code:**
+    * I will provide you with the complete code for your landing page (`index.html`, CSS, JS) and the configuration files (`firebase.json`, `firestore.rules`).
+    * Your job is to place these files in your project folder and run the deployment command from your terminal: `firebase deploy`
+
+2.  **Setting Initial Security Rules:**
+    * I will provide the text for `firestore.rules`. Your initial rules will be simple, likely denying all read/write access until users are authenticated.
+    * You are responsible for ensuring this file is deployed with the `firebase deploy --only firestore` command. This protects your database from the start.
+
+3.  **Debugging and Sharing Logs:**
+    * If a deployment fails, your terminal will show an error message. **You must copy and paste that full error log for me.** I can then analyze it and provide the solution, which might involve changing code or instructing you to adjust a setting in the console.
+
+***
+
+### **Phase 3: After the First Deployment (Go-Live and Future Proofing)**
+
+Once the landing page is live on its default Firebase URL, you'll handle the public-facing and administrative tasks.
+
+1.  **Connecting Your Custom Domain (Namecheap):**
+    * **In Firebase:** Go to the "Hosting" section of your Firebase project, click "Add custom domain," and enter `unitedlogisticsmgmt.com` (and optionally `www.unitedlogisticsmgmt.com`).
+    * Firebase will first give you a **TXT record** to verify you own the domain.
+    * **In Namecheap:** Log in to your Namecheap account. Go to your domain list, click "Manage," and find the "Advanced DNS" tab.
+    * Add the TXT record provided by Firebase. Wait for it to be verified (this can take a few minutes to a few hours).
+    * **Back in Firebase:** Once verified, Firebase will provide you with two **A records**.
+    * **Back in Namecheap:** Go back to "Advanced DNS" and add the two A records. Remove any placeholder records Namecheap may have.
+    * Wait for the domain to propagate. Firebase will automatically provision a free SSL certificate once everything is connected.
+
+2.  **Creating the First Admin User (Bootstrapping Roles):**
+    * The system for roles (admin, moderator, member) will be in the code, but there won't be an admin to start. You have to create the first one manually.
+    * **Step 1:** Use your live website to sign up for an account normally with your own email.
+    * **Step 2:** Go to the Firestore console. Find the `users` collection and locate the document created for your account (its ID will be your Firebase Auth User ID).
+    * **Step 3:** Manually add a new field to your user document: `role` (Type: String, Value: `admin`).
+    * Now, when you log in, the application logic I build will recognize you as an administrator.
+
+3.  **Monitoring and Maintenance:**
+    * **Check Usage:** Regularly visit the "Usage and billing" section in the Firebase console to monitor your Firestore reads/writes, hosting bandwidth, and authentication usage to stay within your budget.
+    * **Review Users:** In the Firebase Authentication tab, you can see and manage all the users who have signed up.
+    * As you request new features like the cohort sign-up form, we will repeat the "During" and "After" phases: I'll provide the code, you'll deploy, and you'll manage the data and users that result from it.
